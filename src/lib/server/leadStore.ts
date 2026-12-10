@@ -18,7 +18,8 @@ async function append(file: string, lead: Lead): Promise<void> {
     await fs.mkdir(DATA_DIR, { recursive: true });
     await fs.appendFile(file, JSON.stringify(lead) + '\n', 'utf8');
   } catch (e) {
-    console.error('lead store failed', file, e, JSON.stringify(lead));
+    console.error('lead store failed', file, e);
+    throw e;
   }
 }
 
@@ -27,5 +28,5 @@ export async function recordLead(lead: Lead): Promise<void> {
 }
 
 export async function recordUndelivered(lead: Lead): Promise<void> {
-  await append(UNDELIVERED_FILE, lead);
+  await append(UNDELIVERED_FILE, lead).catch(() => undefined);
 }

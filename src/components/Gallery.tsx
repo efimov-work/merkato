@@ -1,17 +1,19 @@
 'use client';
 
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { GALLERY } from '@/lib/content';
 import { H2 } from '@/lib/styles';
+import ImageViewer from './ImageViewer';
 
 const arrow = { position: 'relative', display: 'block', width: 22, height: 1, background: 'currentColor' } as const;
 const head = { position: 'absolute', top: 0, marginTop: -4.5, width: 9, height: 9, transform: 'rotate(45deg)' } as const;
 
 export default function Gallery() {
+  const [viewing, setViewing] = useState<number | null>(null);
   const strip = useRef<HTMLDivElement>(null);
 
   const move = (dir: 1 | -1) => {
-    strip.current?.scrollBy({ left: dir * Math.min(780, window.innerWidth * 0.8), behavior: 'smooth' });
+    strip.current?.scrollBy({ left: dir * Math.min(780, window.innerWidth * 0.8), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
 
   return (
@@ -55,13 +57,14 @@ export default function Gallery() {
             data-d={i < 3 && i ? i * 80 : undefined}
             style={{ margin: 0, flex: `0 0 ${g.basis}`, scrollSnapAlign: 'start', display: 'flex', flexDirection: 'column', gap: 12 }}
           >
-            <div style={{ overflow: 'hidden', borderRadius: 4, aspectRatio: g.ratio }}>
+            <button className="image-trigger" type="button" aria-label={`Открыть фото: ${g.caption}`} onClick={() => setViewing(i)} style={{ overflow: 'hidden', borderRadius: 4, aspectRatio: g.ratio }}>
               <img className="zoom zoom--soft" src={g.img} alt={g.alt} loading="lazy" decoding="async" style={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover' }} />
-            </div>
+            </button>
             <figcaption style={{ fontSize: 14, opacity: 0.7 }}>{g.caption}</figcaption>
           </figure>
         ))}
       </div>
+      {viewing !== null && <ImageViewer items={GALLERY} index={viewing} onChange={setViewing} onClose={() => setViewing(null)} />}
     </section>
   );
 }

@@ -11,7 +11,7 @@ export const metadata = guideMetadata(GUIDE_PATH, title, description);
 
 export default function GuideIndex() {
   return (
-    <main className={styles.shell}>
+    <main id="main-content" className={styles.shell}>
       <nav aria-label="Хлебные крошки" className={styles.breadcrumbs}><Link href="/">Главная</Link><span aria-hidden="true">/</span><span aria-current="page">Гид покупателя</span></nav>
       <div className={styles.intro}>
         <h1>{title}</h1>

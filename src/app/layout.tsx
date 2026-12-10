@@ -1,6 +1,11 @@
 import type { Metadata, Viewport } from 'next';
 import { Jost, Prata } from 'next/font/google';
 import Analytics from '@/components/Analytics';
+import ChatWidget from '@/components/ChatWidget';
+import Footer from '@/components/Footer';
+import Header from '@/components/Header';
+import Motion from '@/components/Motion';
+import PageMain from '@/components/PageMain';
 import { DESCRIPTION, GOOGLE_VERIFICATION, KEYWORDS, NOINDEX, SITE_NAME, siteOrigin, siteUrl, TITLE, YANDEX_VERIFICATION } from '@/lib/seo';
 import './globals.css';
 
@@ -60,7 +65,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ru" className={`${prata.variable} ${jost.variable}`}>
       <body>
-        {children}
+        <a className="skip-link" href="#main-content">К содержанию</a>
+        <Header />
+        <PageMain>{children}</PageMain>
+        <Footer />
+        <ChatWidget />
+        <Motion />
         <Analytics />
       </body>
     </html>

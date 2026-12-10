@@ -54,7 +54,7 @@ export default async function GuideArticle({ params }: Props) {
   };
 
   return (
-    <main className={styles.shell}>
+    <main id="main-content" className={styles.shell}>
       <nav aria-label="Хлебные крошки" className={styles.breadcrumbs}>
         <Link href="/">Главная</Link><span aria-hidden="true">/</span>
         <Link href={GUIDE_PATH}>Гид покупателя</Link><span aria-hidden="true">/</span>
@@ -76,7 +76,7 @@ export default async function GuideArticle({ params }: Props) {
             ) : <img src={asset(image.path)} alt={image.alt} width={1050} height={600} fetchPriority="high" />}
             <figcaption>
               {image.originalPath && 'Фрагмент исходного плана. '}
-              {credit.url.startsWith('/#') ? (
+              {credit.url.startsWith('/') ? (
                 <Link href={credit.url}>{credit.label}</Link>
               ) : <a href={credit.url}>{credit.label}</a>}
               {'license' in credit && (
@@ -86,8 +86,16 @@ export default async function GuideArticle({ params }: Props) {
           </figure>
         )}
         <div className={styles.articleText}>
-          {article.sections.map((section) => (
-            <section key={section.title}>
+          <nav className="article-agenda" aria-label="Содержание статьи">
+            <h2>В этой статье</h2>
+            <ol>
+              {article.sections.map((section, index) => (
+                <li key={section.title}><a href={`#part-${index + 1}`}>{section.title}</a></li>
+              ))}
+            </ol>
+          </nav>
+          {article.sections.map((section, index) => (
+            <section key={section.title} id={`part-${index + 1}`}>
               <h2>{section.title}</h2>
               {section.text.split('\n\n').map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               {section.points && <ul>{section.points.map((point) => <li key={point}>{point}</li>)}</ul>}
@@ -98,7 +106,7 @@ export default async function GuideArticle({ params }: Props) {
             <ul>
               {article.sources.map((key) => (
                 <li key={key}>
-                  {sources[key].url.startsWith('/#') ? <Link href={sources[key].url}>{sources[key].label}</Link> : <a href={sources[key].url}>{sources[key].label}</a>}
+                  {sources[key].url.startsWith('/') ? <Link href={sources[key].url}>{sources[key].label}</Link> : <a href={sources[key].url}>{sources[key].label}</a>}
                 </li>
               ))}
             </ul>
@@ -110,7 +118,7 @@ export default async function GuideArticle({ params }: Props) {
           <h2 id="guide-request">Подобрать квартиру в Mercato</h2>
           <p>Уточним доступные предложения и поможем сравнить варианты.</p>
         </div>
-        <Link className="btn btn--light" href="/#request">Оставить заявку</Link>
+        <Link className="btn btn--light" href="/contacts#request">Оставить заявку</Link>
       </aside>
       <nav className={styles.related} aria-labelledby="guide-related">
         <h2 id="guide-related">Читайте также</h2>

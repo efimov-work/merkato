@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 
 const EASE = 'cubic-bezier(.16,1,.3,1)';
 
@@ -26,6 +27,7 @@ function count(el: HTMLElement) {
 }
 
 export default function Motion() {
+  const pathname = usePathname();
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
@@ -100,7 +102,7 @@ export default function Motion() {
       io.disconnect();
       flush();
     };
-  }, []);
+  }, [pathname]);
 
   return null;
 }

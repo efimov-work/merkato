@@ -15,7 +15,7 @@ export const sources = {
   tax: { label: 'ФНС России о сдаче и продаже недвижимости', url: 'https://www.nalog.gov.ru/rn77/fl/pay_taxes/income/realty_sell/' },
   park: { label: 'ФГБУ «Сочинский национальный парк» о Дендрарии', url: 'https://npsochi.ru/mesta/turisticheskie-obekty-natsparka/park-dendrariy/' },
   map: { label: 'Адрес ЖК Mercato на Яндекс Картах', url: 'https://yandex.ru/maps/?text=Сочи%2C+улица+Яна+Фабрициуса%2C+2%2F23М' },
-  plans: { label: 'Демонстрационные планировки Mercato', url: '/#plans' },
+  plans: { label: 'Демонстрационные планировки Mercato', url: '/apartments#plans' },
   catalog: { label: 'Фото из каталога ТЕХНОНИКОЛЬ, раздел «Меркато»', url: 'https://tn.spb.ru/upload/iblock/229/okit794h7prbs9kvte751sqwz81v38qi.pdf#page=40' },
   mapei: { label: 'Фото компании «Паллада» из каталога МАПЕИ', url: 'https://aomapei.ru/objects/zhilye-zdaniya/zhiloy-kompleks-merkato/' },
   commonsMarch: commonsCredit('Вид_со_смотровой_площадки_на_Дендрологический_парк_"Дендрарий"_в_середине_марта.jpg', 'Aleda12', 'by-sa/4.0'),

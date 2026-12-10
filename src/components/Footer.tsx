@@ -16,10 +16,11 @@ export default function Footer() {
             <div style={col}>
               <span style={{ ...FD, fontSize: 'calc(28px * var(--fs))' }}>Mercato</span>
               <Link href="/guide">Гид покупателя</Link>
+              <Link href="/site-map">Карта сайта</Link>
             </div>
           </div>
           <div style={col}>
-            <span style={label}>Отдел продаж</span>
+            <span style={label}>Консультация по комплексу</span>
             <a href={CONTACTS.phoneHref} style={{ color: '#F7F4EE' }}>
               {CONTACTS.phone}
             </a>

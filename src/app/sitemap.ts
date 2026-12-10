@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { guideArticlePath, guideArticles, GUIDE_PATH } from '@/lib/guide';
 import { guideUrl } from '@/lib/guide/metadata';
+import { routes } from '@/lib/navigation';
 import { NOINDEX, pageImages, siteUrl } from '@/lib/seo';
 
 export const dynamic = 'force-static';
@@ -18,6 +19,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
       images: [...pageImages().map((p) => p.url), `${siteUrl()}/opengraph-image.jpg`, `${siteUrl()}/logo.png`]
     },
+    ...Object.keys(routes).map((section) => ({ url: guideUrl(`/${section}`) })),
+    { url: guideUrl('/site-map') },
     { url: guideUrl(GUIDE_PATH) },
     ...guideArticles.map((article) => ({
       url: guideUrl(guideArticlePath(article.slug)),

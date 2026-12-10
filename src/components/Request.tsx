@@ -15,17 +15,17 @@ export default function Request() {
           <h2 style={{ ...FD, margin: 0, fontSize: 'calc(clamp(42px,6vw,96px) * var(--fs))', lineHeight: 1, letterSpacing: 'var(--fls)', textWrap: 'balance' }}>
             <span style={line}>
               <span data-r="line" style={{ display: 'block' }}>
-                Инвестиционный
+                Подбор квартиры
               </span>
             </span>{' '}
             <span style={line}>
               <span data-r="line" data-d="120" style={{ display: 'block' }}>
-                расчёт за 1 день
+                на вторичном рынке
               </span>
             </span>
           </h2>
           <p data-r="up" data-d="200" style={{ margin: 0, fontSize: 17, lineHeight: 1.6, color: 'rgba(247,244,238,.78)', maxWidth: '42ch' }}>
-            Менеджер подготовит подборку квартир в наличии, модель доходности и условия банков.
+            Оставьте номер, чтобы обсудить интересующую планировку, просмотр или параметры расчёта аренды.
           </p>
         </div>
         <div

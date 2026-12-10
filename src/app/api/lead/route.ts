@@ -70,7 +70,11 @@ export async function POST(req: Request) {
     at: new Date().toISOString()
   };
 
-  await recordLead(lead);
+  try {
+    await recordLead(lead);
+  } catch {
+    return NextResponse.json({ ok: false, error: 'save_failed' }, { status: 503 });
+  }
 
   const delivered = telegramConfigured()
     ? (await sendToOwner(format(lead), { html: true })) !== null
@@ -78,7 +82,7 @@ export async function POST(req: Request) {
 
   if (!delivered) {
     await recordUndelivered(lead);
-    console.error('lead not delivered to telegram', JSON.stringify({ phone: lead.phone, at: lead.at }));
+    console.error('lead not delivered to telegram', JSON.stringify({ at: lead.at }));
   }
 
   return NextResponse.json({ ok: true });

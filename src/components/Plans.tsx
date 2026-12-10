@@ -1,15 +1,18 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import { PLANS } from '@/lib/content';
-import { setInterest } from '@/lib/interest';
+import { requestHref } from '@/lib/interest';
 import { FD, H2, KICKER, PAD, RULE, WRAP } from '@/lib/styles';
+import ImageViewer from './ImageViewer';
 
 const row = { display: 'flex', justifyContent: 'space-between', gap: 20, padding: '16px 0', borderTop: RULE } as const;
 
 export default function Plans() {
   const [active, setActive] = useState(0);
   const plan = PLANS[active];
+  const [viewing, setViewing] = useState<number | null>(null);
 
   return (
     <section id="plans" style={{ padding: PAD }}>
@@ -17,15 +20,15 @@ export default function Plans() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 'clamp(28px,4vw,44px)' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
             <span data-r="fade" style={KICKER}>
-              04 / Планировки
+              Примеры из материалов проекта
             </span>
             <h2 data-r="up" style={H2}>
               Три формата квартир
             </h2>
           </div>
-          <div data-r="up" data-d="100" role="tablist" aria-label="Формат квартиры" style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <div data-r="up" data-d="100" role="group" aria-label="Формат квартиры" style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             {PLANS.map((p, i) => (
-              <button key={p.tab} type="button" role="tab" className="tab" aria-selected={i === active} aria-controls="plan-view" onClick={() => setActive(i)}>
+              <button key={p.tab} type="button" className="tab" aria-pressed={i === active} aria-controls="plan-view" onClick={() => setActive(i)}>
                 {p.tab}
               </button>
             ))}
@@ -37,7 +40,7 @@ export default function Plans() {
           <dl style={{ margin: 0, display: 'flex', flexDirection: 'column', fontSize: 16 }}>
             <div style={row}>
               <dt style={{ color: '#5A5D63' }}>Отделка</dt>
-              <dd style={{ margin: 0, textAlign: 'right' }}>Дизайнерский ремонт или без отделки</dd>
+              <dd style={{ margin: 0, textAlign: 'right' }}>Зависит от квартиры</dd>
             </div>
             <div style={row}>
               <dt style={{ color: '#5A5D63' }}>Формат аренды</dt>
@@ -48,17 +51,18 @@ export default function Plans() {
               <dd style={{ margin: 0, textAlign: 'right' }}>По запросу</dd>
             </div>
           </dl>
-          <a className="btn btn--dark" href="#request" onClick={() => setInterest(`Планировка: ${plan.tab}, ${plan.area}`)} style={{ alignSelf: 'flex-start' }}>
-            Запросить наличие и цены
-          </a>
+          <Link className="btn btn--dark" href={requestHref(`Планировка: ${plan.tab}, ${plan.area}`)} style={{ alignSelf: 'flex-start' }}>
+            Обсудить похожий вариант
+          </Link>
         </div>
-        <div id="plan-view" role="tabpanel" data-r="clip" style={{ position: 'relative', aspectRatio: '1680/1192', borderRadius: 4, overflow: 'hidden', background: '#EEF1F4' }}>
+        <button type="button" className="image-trigger" id="plan-view" aria-label="Увеличить планировку" onClick={() => setViewing(active)} data-r="clip" style={{ position: 'relative', aspectRatio: '1680/1192', borderRadius: 4, overflow: 'hidden', background: '#EEF1F4' }}>
           {PLANS.map((p, i) => (
             <img
               key={p.img}
               src={p.img}
               alt={p.alt}
               aria-hidden={i !== active}
+              className="plan-preview"
               loading="lazy"
               decoding="async"
               style={{
@@ -67,14 +71,15 @@ export default function Plans() {
                 width: '100%',
                 height: '100%',
                 objectFit: 'contain',
-                transition: 'opacity .8s,transform 1.2s cubic-bezier(.16,1,.3,1)',
+
                 opacity: i === active ? 1 : 0,
                 transform: i === active ? 'none' : 'scale(.96) translateY(12px)'
               }}
             />
           ))}
-        </div>
+        </button>
       </div>
+      {viewing !== null && <ImageViewer items={PLANS.map((p) => ({ ...p, caption: `${p.tab} · ${p.area}` }))} index={viewing} onChange={setViewing} onClose={() => setViewing(null)} />}
     </section>
   );
 }

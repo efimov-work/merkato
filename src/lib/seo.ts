@@ -10,9 +10,9 @@ export const GOOGLE_VERIFICATION = process.env.GOOGLE_SITE_VERIFICATION || undef
 
 export const NOINDEX = process.env.SITE_NOINDEX === '1' || siteOrigin() === DEFAULT_SITE_URL;
 
-export const TITLE = 'ЖК Mercato в Сочи: квартиры у моря с доходом от аренды';
+export const TITLE = 'ЖК Mercato в Сочи: комплекс, планировки и покупка квартиры';
 export const DESCRIPTION =
-  'Квартиры для отдыха или жизни в сданном доме элит-класса Mercato в центре Сочи, напротив Дендрария. Infinity-бассейн, паркинг, управляющая компания. Расчёт доходности за 1 день.';
+  'Жилой комплекс Mercato у Дендрария в Хостинском районе Сочи. Планировки, фотографии, выбор квартиры на вторичном рынке и калькулятор аренды.';
 
 export const KEYWORDS = [
   'ЖК Mercato',
@@ -63,7 +63,7 @@ export function pageImages(): { url: string; caption: string }[] {
   const url = siteOrigin();
   return [
     { img: asset('/assets/hero.webp'), alt: HERO_SIDE_ALT },
-    { img: asset('/assets/market-bypass.webp'), alt: 'Обход Адлера, визуализация новой автодороги' },
+    { img: asset('/assets/infra-lounge.webp'), alt: HERO_ALT },
     ...Object.values(OBJECT_PHOTOS),
     ...INFRA,
     ...GALLERY,

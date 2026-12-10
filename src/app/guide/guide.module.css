@@ -1,48 +1,7 @@
-.header {
-  background: #0E1A24;
-  color: #F7F4EE;
-}
-
-.headerInner {
-  max-width: 1500px;
-  min-height: 78px;
-  margin-inline: auto;
-  padding: 14px clamp(20px, 4vw, 56px);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px 30px;
-  flex-wrap: wrap;
-}
-
-.logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  font: 400 1.4rem var(--fd);
-}
-
-.header nav {
-  display: flex;
-  gap: 8px 24px;
-  flex-wrap: wrap;
-}
-
-.header nav a {
-  padding: 4px 0;
-}
-
-.header nav a[aria-current] {
-  color: #E2C89D;
-  border-bottom: 1px solid currentColor;
-}
-
-.headerPhone { white-space: nowrap; }
-
 .shell {
   max-width: 1440px;
   margin: 0 auto;
-  padding: 24px clamp(20px, 4vw, 56px) clamp(56px, 9vw, 132px);
+  padding: clamp(95px,10vw,140px) clamp(20px, 4vw, 56px) clamp(56px, 9vw, 132px);
 }
 
 .breadcrumbs {

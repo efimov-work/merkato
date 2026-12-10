@@ -1,16 +1,16 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
 import { asset } from '@/lib/asset';
 import { CHAT } from '@/lib/chat';
 import { answer, topicById } from '@/lib/chatEngine';
 import { CONTACTS } from '@/lib/content';
 
-type Msg = { from: 'bot' | 'me'; text: string };
+type Msg = { from: 'bot' | 'me'; text: string; request?: boolean };
 
 const T = CHAT.theme;
 const SESSION_KEY = 'chat:session';
-const TEASED_KEY = 'chat:teased';
 
 function session(): string {
   try {
@@ -65,27 +65,12 @@ const chip: CSSProperties = {
 
 export default function ChatWidget() {
   const [open, setOpen] = useState(false);
-  const [tease, setTease] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([{ from: 'bot', text: CHAT.greeting }]);
   const [next, setNext] = useState<string[]>(CHAT.start);
   const [typing, setTyping] = useState(false);
   const [input, setInput] = useState('');
   const list = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    let seen = false;
-    try {
-      seen = sessionStorage.getItem(TEASED_KEY) === '1';
-    } catch {}
-    if (seen) return;
-    const t = setTimeout(() => {
-      setTease(true);
-      try {
-        sessionStorage.setItem(TEASED_KEY, '1');
-      } catch {}
-    }, 12000);
-    return () => clearTimeout(t);
-  }, []);
 
   useEffect(() => {
     list.current?.scrollTo({ top: list.current.scrollHeight, behavior: 'smooth' });
@@ -96,6 +81,11 @@ export default function ChatWidget() {
     if (!clean || typing) return;
     const reply = answer(CHAT, clean, topicId);
     setMsgs((m) => [...m, { from: 'me', text: clean }]);
+    if (reply.phone) {
+      setMsgs((m) => [...m, { from: 'bot', text: 'Для обратного звонка отправьте номер через форму заявки.', request: true }]);
+      setNext(reply.next);
+      return;
+    }
     setNext([]);
     setTyping(true);
     setTimeout(() => {
@@ -114,7 +104,6 @@ export default function ChatWidget() {
 
   const toggle = () => {
     setOpen((o) => !o);
-    setTease(false);
   };
 
   return (
@@ -172,6 +161,7 @@ export default function ChatWidget() {
                 }}
               >
                 {m.text}
+                {m.request && <Link href="/contacts#request" onClick={() => setOpen(false)} style={{ display: 'block', marginTop: 8, color: T.accent, textDecoration: 'underline' }}>Открыть форму заявки</Link>}
               </div>
             ))}
             {typing && <div style={{ alignSelf: 'flex-start', padding: '10px 14px', borderRadius: 14, background: T.panel, color: T.muted, fontSize: 14 }}>печатает…</div>}
@@ -192,7 +182,7 @@ export default function ChatWidget() {
             <input
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Вопрос или номер телефона"
+              placeholder="Напишите вопрос"
               aria-label="Сообщение"
               maxLength={600}
               style={{ flex: 1, minWidth: 0, fontSize: 16, padding: '10px 12px', borderRadius: 10, border: `1px solid ${T.line}`, background: T.bg, color: T.text, outline: 'none' }}
@@ -202,31 +192,6 @@ export default function ChatWidget() {
             </button>
           </form>
         </div>
-      )}
-      {tease && !open && (
-        <button
-          type="button"
-          onClick={toggle}
-          style={{
-            position: 'fixed',
-            right: 'max(16px, env(safe-area-inset-right))',
-            bottom: 'calc(max(16px, env(safe-area-inset-bottom)) + 72px)',
-            zIndex: 90,
-            maxWidth: 260,
-            padding: '12px 16px',
-            borderRadius: '14px 14px 4px 14px',
-            border: `1px solid ${T.line}`,
-            background: T.bg,
-            color: T.text,
-            fontSize: 14,
-            textAlign: 'left',
-            cursor: 'pointer',
-            boxShadow: '0 16px 40px -12px rgba(0,0,0,.5)'
-          }}
-        >
-          <b style={{ display: 'block', marginBottom: 2 }}>Чем вам помочь?</b>
-          <span style={{ color: T.muted }}>Ответим на вопросы о ценах, рассрочке и доходе</span>
-        </button>
       )}
       <button type="button" style={fab} onClick={toggle} aria-label={open ? 'Закрыть чат' : 'Открыть чат: чем вам помочь?'} aria-expanded={open}>
         {open ? (

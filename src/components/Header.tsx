@@ -1,9 +1,11 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { asset } from '@/lib/asset';
-import { CONTACTS, NAV } from '@/lib/content';
+import { CONTACTS } from '@/lib/content';
+import { navigation } from '@/lib/navigation';
 import { FD } from '@/lib/styles';
 
 const MOBILE = '(max-width: 959.98px)';
@@ -11,6 +13,10 @@ const MOBILE = '(max-width: 959.98px)';
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const path = pathname?.replace(/\/$/, '') || '/';
+  const current = (href: string) => path === href || (href !== '/' && path.startsWith(href + '/'));
+  const menuButton = useRef<HTMLButtonElement>(null);
   const progress = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -34,14 +40,17 @@ export default function Header() {
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
     };
-  }, []);
+  }, [path]);
 
   useEffect(() => {
     if (!open) return;
     const mq = window.matchMedia(MOBILE);
     const close = () => setOpen(false);
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') close();
+      if (e.key === 'Escape') {
+        close();
+        menuButton.current?.focus();
+      }
     };
     mq.addEventListener('change', close);
     window.addEventListener('keydown', onKey);
@@ -59,28 +68,25 @@ export default function Header() {
     <>
       <div ref={progress} className="progress" aria-hidden="true"></div>
 
-      <header className={`hdr${scrolled ? ' hdr--scrolled' : ''}${open ? ' hdr--open' : ''}`}>
+      <header className={`hdr${(scrolled || path !== '/') ? ' hdr--scrolled' : ''}${open ? ' hdr--open' : ''}`}>
         <div style={{ maxWidth: 1760, margin: '0 auto', padding: '0 clamp(20px,4vw,56px)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 24 }}>
-          <a href="#top" onClick={close} style={{ display: 'flex', alignItems: 'center', gap: 12, color: 'inherit' }}>
+          <Link href="/" aria-label="Mercato, главная" onClick={close} style={{ display: 'flex', alignItems: 'center', gap: 12, color: 'inherit' }}>
             <img className="hdr__logo" src={asset('/logo.webp')} alt="" width={160} height={150} />
             <span style={{ ...FD, fontSize: 'calc(26px * var(--fs))', letterSpacing: 'var(--fls)' }}>Mercato</span>
-          </a>
-          <nav className="only-desk" aria-label="Разделы страницы" style={{ gap: 'clamp(12px,2vw,36px)', fontSize: 14, letterSpacing: '.02em' }}>
-            {NAV.map((n) => (
-              <a key={n.href} href={n.href}>
-                {n.label}
-              </a>
+          </Link>
+          <nav className="only-desk" aria-label="Основная навигация" style={{ gap: 'clamp(12px,1.4vw,26px)', fontSize: 14 }}>
+            {navigation.map(({ href, label }) => (
+              <Link key={href} href={href} aria-current={current(href) ? 'page' : undefined}>{label}</Link>
             ))}
-            <Link href="/guide" style={{ fontWeight: 600, whiteSpace: 'nowrap' }}>Гид покупателя</Link>
           </nav>
           <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
-            <a className="only-desk" href={CONTACTS.phoneHref} style={{ fontSize: 14, letterSpacing: '.02em', whiteSpace: 'nowrap' }}>
+            <a className="only-desk hdr__phone" href={CONTACTS.phoneHref} style={{ fontSize: 14, letterSpacing: '.02em', whiteSpace: 'nowrap' }}>
               {CONTACTS.phone}
             </a>
-            <a className="only-desk btn btn--outline" href="#request">
-              Запросить расчёт
-            </a>
-            <button type="button" className="only-mob menu-btn" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
+            <Link className="only-desk btn btn--outline" href="/contacts#request">
+              Оставить заявку
+            </Link>
+            <button ref={menuButton} type="button" className="only-mob menu-btn" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
               {open ? 'Закрыть' : 'Меню'}
             </button>
           </div>
@@ -103,13 +109,10 @@ export default function Header() {
             overflowY: 'auto'
           }}
         >
-          <nav aria-label="Меню" style={{ ...FD, display: 'flex', flexDirection: 'column', gap: 18, fontSize: 'calc(40px * var(--fs))', letterSpacing: 'var(--fls)' }}>
-            {[...NAV, { href: '#request', label: 'Заявка' }].map((n) => (
-              <a key={n.href} href={n.href} onClick={close}>
-                {n.label}
-              </a>
+          <nav aria-label="Меню" style={{ ...FD, display: 'flex', flexDirection: 'column', gap: 12, fontSize: 'calc(clamp(27px,7vw,40px) * var(--fs))', letterSpacing: 'var(--fls)' }}>
+            {navigation.map(({ href, label }) => (
+              <Link key={href} href={href} onClick={close} aria-current={current(href) ? 'page' : undefined}>{label}</Link>
             ))}
-            <Link href="/guide" onClick={close}>Гид покупателя</Link>
           </nav>
           <a href={CONTACTS.phoneHref} style={{ fontSize: 18 }}>
             {CONTACTS.phone}

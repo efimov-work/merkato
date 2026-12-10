@@ -9,10 +9,10 @@ export default function Complex() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 'clamp(32px,4vw,48px)' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
             <span data-r="fade" style={KICKER}>
-              02 / Объект
+              Архитектура
             </span>
             <h2 data-r="up" style={H2}>
-              Монолитный комплекс с видом на море и Дендрарий
+              Корпуса и характеристики
             </h2>
           </div>
           <dl style={{ margin: 0, display: 'flex', flexDirection: 'column', fontSize: 16 }}>
