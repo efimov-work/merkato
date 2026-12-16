@@ -1,7 +1,8 @@
-:HL["/merkato/_next/static/chunks/0akdi_sr8fwou.css","style"]
-:HL["/merkato/_next/static/media/39c55468420adfa6-s.p.1669nxjwa2fmv.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/merkato/_next/static/media/44af270ac9d55e91-s.p.2a_rqjkuo6grw.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/merkato/_next/static/media/68019c21ced96fa9-s.p.0mhosx07nwlp0.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/merkato/_next/static/media/81cef6a21128489e-s.p.2csanl8cs02r-.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/merkato/_next/static/chunks/2b24qbx9kb8re.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":4112,"slots":{"children":{"name":"guide","param":null,"prefetchHints":4160,"slots":{"children":{"name":"slug","param":{"type":"d","key":"arenda","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"B71dzftQ0-gDI2LfG1FfI"}
+:HL["/merkato/_next/static/media/6ce0d0fd45f1bd74-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/merkato/_next/static/media/7a820720491a53d2-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/merkato/_next/static/media/9dd75fadc5b3df29-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/merkato/_next/static/media/b8c37bb59076c047-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/merkato/_next/static/css/8b25c2bf2a210020.css","style"]
+:HL["/merkato/_next/static/css/0e6b3f45a12e8a28.css","style"]
+:HL["/merkato/_next/static/css/a32c1df8e1371e07.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"guide","param":null,"prefetchHints":4192,"slots":{"children":{"name":"slug","param":{"type":"d","key":"arenda","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"H5-8kQzYEUfs0WCP0CtYh"}

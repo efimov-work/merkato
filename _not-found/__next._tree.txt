@@ -1,2 +1,6 @@
-:HL["/merkato/_next/static/chunks/0akdi_sr8fwou.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":4112,"slots":{"children":{"name":"/_not-found","param":null,"prefetchHints":4160,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}},"staleTime":300,"buildId":"B71dzftQ0-gDI2LfG1FfI"}
+:HL["/merkato/_next/static/media/6ce0d0fd45f1bd74-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/merkato/_next/static/media/7a820720491a53d2-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/merkato/_next/static/media/9dd75fadc5b3df29-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/merkato/_next/static/media/b8c37bb59076c047-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/merkato/_next/static/css/8b25c2bf2a210020.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"_not-found","param":null,"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}},"staleTime":300,"buildId":"H5-8kQzYEUfs0WCP0CtYh"}
