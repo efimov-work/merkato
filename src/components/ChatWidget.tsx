@@ -1,11 +1,14 @@
 'use client';
 
+import { MessageCircle, Phone, Send, X } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
 import { asset } from '@/lib/asset';
 import { CHAT } from '@/lib/chat';
 import { answer, topicById } from '@/lib/chatEngine';
 import { CONTACTS } from '@/lib/content';
+
+const staticExport = process.env.NEXT_PUBLIC_STATIC_EXPORT === '1';
 
 type Msg = { from: 'bot' | 'me'; text: string; request?: boolean };
 
@@ -36,29 +39,29 @@ function forward(text: string, reply: string, phone: string) {
 
 const fab: CSSProperties = {
   position: 'fixed',
-  right: 'max(16px, env(safe-area-inset-right))',
-  bottom: 'max(16px, env(safe-area-inset-bottom))',
-  zIndex: 90,
-  width: 60,
-  height: 60,
+  right: 'max(14px, env(safe-area-inset-right))',
+  bottom: 'max(14px, env(safe-area-inset-bottom))',
+  zIndex: 45,
+  width: 48,
+  height: 48,
   borderRadius: '50%',
-  border: 0,
-  background: T.accent,
-  color: T.accentText,
+  border: '1px solid rgba(19, 34, 46, 0.16)',
+  background: '#FAF8F4',
+  color: '#13222E',
   cursor: 'pointer',
-  boxShadow: '0 12px 32px -8px rgba(0,0,0,.5)',
+  boxShadow: '0 8px 24px -8px rgba(19, 34, 46, 0.26)',
   display: 'grid',
   placeItems: 'center'
 };
 
 const chip: CSSProperties = {
-  border: `1px solid ${T.accent}`,
-  background: 'transparent',
-  color: T.text,
-  borderRadius: 999,
-  padding: '7px 12px',
+  border: '1px solid rgba(184, 146, 90, 0.55)',
+  background: '#FAF8F4',
+  color: '#13222E',
+  borderRadius: 3,
+  padding: '7px 11px',
   fontSize: 13,
-  lineHeight: 1.2,
+  lineHeight: 1.25,
   cursor: 'pointer',
   textAlign: 'left'
 };
@@ -71,7 +74,6 @@ export default function ChatWidget() {
   const [input, setInput] = useState('');
   const list = useRef<HTMLDivElement>(null);
 
-
   useEffect(() => {
     list.current?.scrollTo({ top: list.current.scrollHeight, behavior: 'smooth' });
   }, [msgs, typing]);
@@ -82,7 +84,7 @@ export default function ChatWidget() {
     const reply = answer(CHAT, clean, topicId);
     setMsgs((m) => [...m, { from: 'me', text: clean }]);
     if (reply.phone) {
-      setMsgs((m) => [...m, { from: 'bot', text: 'Для обратного звонка отправьте номер через форму заявки.', request: true }]);
+      setMsgs((m) => [...m, { from: 'bot', text: 'Для обратного звонка отправьте номер через форму заявки.', request: true }]);
       setNext(reply.next);
       return;
     }
@@ -92,8 +94,8 @@ export default function ChatWidget() {
       setTyping(false);
       setMsgs((m) => [...m, { from: 'bot', text: reply.text }]);
       setNext(reply.next);
-    }, 600);
-    forward(clean, reply.text, reply.phone);
+    }, 500);
+    if (!staticExport) forward(clean, reply.text, reply.phone);
   };
 
   const submit = (e: FormEvent) => {
@@ -102,9 +104,7 @@ export default function ChatWidget() {
     setInput('');
   };
 
-  const toggle = () => {
-    setOpen((o) => !o);
-  };
+  const toggle = () => setOpen((o) => !o);
 
   return (
     <>
@@ -115,34 +115,44 @@ export default function ChatWidget() {
           style={{
             position: 'fixed',
             right: 'max(16px, env(safe-area-inset-right))',
-            bottom: 'calc(max(16px, env(safe-area-inset-bottom)) + 72px)',
+            bottom: 'calc(max(16px, env(safe-area-inset-bottom)) + 68px)',
             zIndex: 90,
             width: 'min(380px, calc(100vw - 32px))',
-            height: 'min(560px, calc(100svh - 120px))',
+            height: 'min(540px, calc(100svh - 120px))',
             display: 'flex',
             flexDirection: 'column',
             background: T.bg,
             color: T.text,
             border: `1px solid ${T.line}`,
-            borderRadius: 16,
+            borderRadius: 6,
             overflow: 'hidden',
-            boxShadow: '0 24px 64px -16px rgba(0,0,0,.6)',
+            boxShadow: '0 20px 54px -18px rgba(19, 34, 46, .28)',
             fontFamily: 'inherit'
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '14px 16px', borderBottom: `1px solid ${T.line}`, background: T.panel }}>
-            <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#3DBE6B', flexShrink: 0 }}></span>
+            <span style={{ width: 9, height: 9, borderRadius: '50%', background: '#3DBE6B', flexShrink: 0 }} />
             <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontWeight: 600, fontSize: 15 }}>{CHAT.title}</div>
+              <div style={{ fontWeight: 500, fontSize: 15 }}>{CHAT.title}</div>
               <div style={{ fontSize: 12, color: T.muted }}>{CHAT.subtitle}</div>
             </div>
             {CONTACTS.phoneHref && (
-              <a href={CONTACTS.phoneHref} aria-label={`Позвонить ${CONTACTS.phone}`} style={{ color: T.accent, fontSize: 13, whiteSpace: 'nowrap', textDecoration: 'none' }}>
-                Позвонить
+              <a
+                href={CONTACTS.phoneHref}
+                aria-label={`Позвонить ${CONTACTS.phone}`}
+                style={{ color: '#9B7844', fontSize: 13, fontWeight: 500, display: 'inline-flex', alignItems: 'center', gap: 5, whiteSpace: 'nowrap', textDecoration: 'none' }}
+              >
+                <Phone size={14} strokeWidth={1.8} aria-hidden />
+                <span>Позвонить</span>
               </a>
             )}
-            <button type="button" onClick={toggle} aria-label="Закрыть чат" style={{ border: 0, background: 'transparent', color: T.muted, fontSize: 22, lineHeight: 1, cursor: 'pointer', padding: 4 }}>
-              ×
+            <button
+              type="button"
+              onClick={toggle}
+              aria-label="Закрыть чат"
+              style={{ border: 0, background: 'transparent', color: T.muted, cursor: 'pointer', padding: 6, display: 'grid', placeItems: 'center' }}
+            >
+              <X size={20} strokeWidth={1.8} aria-hidden />
             </button>
           </div>
           <div ref={list} style={{ flex: 1, overflowY: 'auto', padding: 16, display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -153,7 +163,7 @@ export default function ChatWidget() {
                   alignSelf: m.from === 'me' ? 'flex-end' : 'flex-start',
                   maxWidth: '86%',
                   padding: '10px 14px',
-                  borderRadius: 14,
+                  borderRadius: 12,
                   fontSize: 14,
                   lineHeight: 1.5,
                   whiteSpace: 'pre-line',
@@ -161,10 +171,14 @@ export default function ChatWidget() {
                 }}
               >
                 {m.text}
-                {m.request && <Link href="/contacts#request" onClick={() => setOpen(false)} style={{ display: 'block', marginTop: 8, color: T.accent, textDecoration: 'underline' }}>Открыть форму заявки</Link>}
+                {m.request && (
+                  <Link href="/contacts" onClick={() => setOpen(false)} style={{ display: 'block', marginTop: 8, color: T.accent, textDecoration: 'underline' }}>
+                    Открыть форму заявки
+                  </Link>
+                )}
               </div>
             ))}
-            {typing && <div style={{ alignSelf: 'flex-start', padding: '10px 14px', borderRadius: 14, background: T.panel, color: T.muted, fontSize: 14 }}>печатает…</div>}
+            {typing && <div style={{ alignSelf: 'flex-start', padding: '10px 14px', borderRadius: 12, background: T.panel, color: T.muted, fontSize: 14 }}>печатает…</div>}
             {next.length > 0 && (
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 4 }}>
                 {next.map((id) => {
@@ -185,22 +199,20 @@ export default function ChatWidget() {
               placeholder="Напишите вопрос"
               aria-label="Сообщение"
               maxLength={600}
-              style={{ flex: 1, minWidth: 0, fontSize: 16, padding: '10px 12px', borderRadius: 10, border: `1px solid ${T.line}`, background: T.bg, color: T.text, outline: 'none' }}
+              style={{ flex: 1, minWidth: 0, fontSize: 16, padding: '10px 12px', borderRadius: 8, border: `1px solid ${T.line}`, background: T.bg, color: T.text, outline: 'none' }}
             />
-            <button type="submit" aria-label="Отправить" style={{ border: 0, borderRadius: 10, padding: '0 14px', background: T.accent, color: T.accentText, fontSize: 18, cursor: 'pointer' }}>
-              →
+            <button
+              type="submit"
+              aria-label="Отправить"
+              style={{ border: 0, borderRadius: 8, width: 44, height: 44, background: T.accent, color: T.accentText, cursor: 'pointer', display: 'grid', placeItems: 'center' }}
+            >
+              <Send size={18} strokeWidth={1.8} aria-hidden />
             </button>
           </form>
         </div>
       )}
-      <button type="button" style={fab} onClick={toggle} aria-label={open ? 'Закрыть чат' : 'Открыть чат: чем вам помочь?'} aria-expanded={open}>
-        {open ? (
-          <span style={{ fontSize: 28, lineHeight: 1 }}>×</span>
-        ) : (
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />
-          </svg>
-        )}
+      <button type="button" style={fab} onClick={toggle} aria-label={open ? 'Закрыть чат' : 'Открыть чат'} aria-expanded={open}>
+        {open ? <X size={24} strokeWidth={1.8} aria-hidden /> : <MessageCircle size={24} strokeWidth={1.8} aria-hidden />}
       </button>
     </>
   );

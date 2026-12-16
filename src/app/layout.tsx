@@ -65,7 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ru" className={`${prata.variable} ${jost.variable}`}>
       <body>
-        <a className="skip-link" href="#main-content">К содержанию</a>
+        <a className="skip-link" href="#main-content">К содержанию</a>
         <Header />
         <PageMain>{children}</PageMain>
         <Footer />

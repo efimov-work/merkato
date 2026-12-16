@@ -1,3 +1,4 @@
+import { ArrowUpRight, Clock, MapPin, Phone } from 'lucide-react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Calculator from '@/components/Calculator';
@@ -5,13 +6,14 @@ import Complex from '@/components/Complex';
 import Gallery from '@/components/Gallery';
 import Infrastructure from '@/components/Infrastructure';
 import Location from '@/components/Location';
-import Plans from '@/components/Plans';
-import Request from '@/components/Request';
-import { CONTACTS } from '@/lib/content';
+import PlanSpread from '@/components/PlanSpread';
+import RequestForm from '@/components/RequestForm';
+import { COMPLEX, CONTACTS } from '@/lib/content';
 import { guideArticlePath, guideBySlug } from '@/lib/guide';
 import { guideMetadata } from '@/lib/guide/metadata';
 import { sources } from '@/lib/guide/types';
 import { routes, type Section } from '@/lib/navigation';
+import styles from '../site.module.css';
 
 type Props = { params: Promise<{ section: string }> };
 
@@ -34,11 +36,16 @@ export async function generateMetadata({ params }: Props) {
 
 function Related({ slugs }: { slugs: string[] }) {
   return (
-    <nav className="portal-band" aria-label="Материалы по теме">
-      <ul className="page-wrap portal-links">
+    <nav className={styles.relatedBand} aria-label="Материалы по теме">
+      <h2>Материалы по теме</h2>
+      <ul className={styles.relatedList}>
         {slugs.map((slug) => {
           const article = guideBySlug.get(slug);
-          return article && <li key={slug}><Link href={guideArticlePath(slug)}>{article.title}</Link></li>;
+          return article ? (
+            <li key={slug}>
+              <Link href={guideArticlePath(slug)}>{article.title}</Link>
+            </li>
+          ) : null;
         })}
       </ul>
     </nav>
@@ -53,54 +60,127 @@ function Content({ section }: { section: Section }) {
           <Complex />
           <Infrastructure />
           <Gallery />
-          <Related slugs={['basseyn', 'parking', 'osmotr']} />
+          <div className={styles.shell}>
+            <Related slugs={['basseyn', 'parking', 'dvor', 'sport', 'osmotr']} />
+          </div>
         </>
       );
     case 'apartments':
       return (
-        <>
-          <Plans />
-          <Related slugs={['planirovki', 'ceny', 'osmotr']} />
-        </>
+        <div className={styles.shell}>
+          <PlanSpread />
+          <section className={styles.section} aria-labelledby="penthouses-heading">
+            <h2 id="penthouses-heading">Пентхаусы на 17 и 18 этажах</h2>
+            <p>
+              В комплексе предусмотрены три пентхауса на верхних этажах корпусов с панорамным остеклением и открытым обзором на море и парк «Дендрарий».
+            </p>
+            <div className={styles.actions} style={{ marginTop: 18 }}>
+              <Link className={styles.button} href="/contacts?interest=%D0%9F%D0%B5%D0%BD%D1%82%D1%85%D0%B0%D1%83%D1%81%D1%8B%20%D0%BD%D0%B0%2017%E2%80%9318%20%D1%8D%D1%82%D0%B0%D0%B6%D0%B0%D1%85">
+                Запросить варианты пентхаусов
+              </Link>
+            </div>
+          </section>
+          <Related slugs={['planirovki', 'odnokomnatnye', 'dvuhkomnatnye', 'trehkomnatnye', 'penthausy', 'ceny']} />
+        </div>
       );
     case 'location':
       return (
         <>
           <Location />
-          <Related slugs={['adres', 'transport', 'dendrariy', 'do-morya']} />
+          <div className={styles.shell}>
+            <Related slugs={['adres', 'hostinskiy-raion', 'transport', 'dendrariy', 'do-morya', 'kruglyy-god']} />
+          </div>
         </>
       );
     case 'purchase':
       return (
-        <>
-          <div className="portal-band">
-            <div className="page-wrap">
-              <p className="portal-note">
-                В карточке застройщика все первичные лоты отмечены как проданные. Чтобы купить квартиру у собственника, сначала уточните адрес и параметры предложения, затем сравните расходы на сделку, ремонт и содержание.
+        <div className={styles.shell}>
+          <div className={styles.splitFeature} style={{ marginTop: 12, marginBottom: 32 }}>
+            <div className={styles.specsCard}>
+              <h2>Как проходит покупка</h2>
+              <p>
+                Все квартиры от застройщика реализованы — сделки проходят напрямую с собственниками с регистрацией перехода права в Росреестре. Доступна покупка за собственные средства и в ипотеку.
               </p>
-              <ul className="portal-links">
-                <li><a href={sources.developer.url}>Карточка и документы ЖК у застройщика</a></li>
-                <li><Link href={guideArticlePath('dokumenty')}>Что проверить у продавца</Link></li>
-                <li><Link href="/contacts#request">Обсудить покупку</Link></li>
-              </ul>
+              <div className={styles.actions} style={{ marginTop: 22 }}>
+                <Link className={styles.button} href="/contacts?interest=%D0%9F%D0%BE%D0%B4%D0%B1%D0%BE%D1%80%20%D0%BA%D0%B2%D0%B0%D1%80%D1%82%D0%B8%D1%80%D1%8B%20%D0%B2%20Mercato">
+                  Обсудить покупку
+                </Link>
+                <Link className={styles.secondary} href={guideArticlePath('dokumenty')}>
+                  Документы для сделки
+                </Link>
+              </div>
+            </div>
+
+            <div className={styles.specsCard}>
+              <h2>Порядок действий</h2>
+              <dl className={styles.distanceList} style={{ marginTop: 12 }}>
+                <div>
+                  <dt>1. Подбор вариантов по площади, этажу и виду</dt>
+                  <dd>1–2 дня</dd>
+                </div>
+                <div>
+                  <dt>2. Очный или онлайн-просмотр и проверка ЕГРН</dt>
+                  <dd>до сделки</dd>
+                </div>
+                <div>
+                  <dt>3. Расчёт через аккредитив / СБР или ипотеку</dt>
+                  <dd>безопасно</dd>
+                </div>
+                <div>
+                  <dt>4. Регистрация в Росреестре и получение ключей</dt>
+                  <dd>сразу</dd>
+                </div>
+              </dl>
             </div>
           </div>
+
           <Calculator />
-          <Related slugs={['ceny', 'arenda', 'raschet-dohodnosti', 'rashody']} />
-        </>
+          <Related slugs={['kupit-kvartiru', 'ceny', 'ipoteka', 'arenda', 'raschet-dohodnosti', 'rashody']} />
+        </div>
       );
     case 'contacts':
       return (
-        <>
-          <div className="portal-band">
-            <ul className="page-wrap portal-links">
-              <li><a href={CONTACTS.phoneHref}>Позвонить консультанту: {CONTACTS.phone}</a></li>
-              <li><a href={sources.map.url}>Адрес ЖК на карте</a></li>
-              <li><a href={sources.developer.url}>Контакты застройщика</a></li>
-            </ul>
+        <div className={styles.shell}>
+          <div className={styles.contactsGrid}>
+            <div className={styles.contactCard}>
+              <h2>Связаться с консультантом</h2>
+              <p style={{ margin: 0 }}>
+                Подберём квартиры по площади, этажу и виду, пришлём актуальные предложения и организуем очный или онлайн-просмотр.
+              </p>
+              <div className={styles.contactItem}>
+                <Phone size={19} strokeWidth={1.8} aria-hidden />
+                <div>
+                  <a href={CONTACTS.phoneHref} style={{ fontWeight: 500, fontSize: '1.1rem' }}>
+                    {CONTACTS.phone}
+                  </a>
+                </div>
+              </div>
+              <div className={styles.contactItem}>
+                <MapPin size={19} strokeWidth={1.8} aria-hidden />
+                <div>
+                  {COMPLEX.locality}, {COMPLEX.district}, {COMPLEX.street}
+                </div>
+              </div>
+              <div className={styles.contactItem}>
+                <Clock size={19} strokeWidth={1.8} aria-hidden />
+                <div>Ежедневно с 09:00 до 21:00 по московскому времени</div>
+              </div>
+              <a
+                className={styles.textLink}
+                href={sources.map.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Открыть адрес на карте <ArrowUpRight size={17} strokeWidth={1.8} aria-hidden />
+              </a>
+            </div>
+
+            <div className={styles.contactFormCard} id="request">
+              <h2>Запрос цены и подборки</h2>
+              <RequestForm />
+            </div>
           </div>
-          <Request />
-        </>
+        </div>
       );
   }
 }
@@ -112,15 +192,17 @@ export default async function SectionPage({ params }: Props) {
 
   return (
     <main id="main-content">
-      <section className="page-intro">
-        <div className="page-wrap">
-          <nav className="page-breadcrumbs" aria-label="Хлебные крошки">
-            <Link href="/">Главная</Link><span aria-hidden="true">/</span><span aria-current="page">{label}</span>
-          </nav>
+      <div className={styles.shell} style={{ paddingBottom: 16 }}>
+        <nav className={styles.breadcrumbs} aria-label="Хлебные крошки">
+          <Link href="/">Главная</Link>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{label}</span>
+        </nav>
+        <div className={styles.intro}>
           <h1>{title}</h1>
           <p>{description}</p>
         </div>
-      </section>
+      </div>
       <Content section={section} />
     </main>
   );

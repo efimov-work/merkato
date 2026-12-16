@@ -1,0 +1,235 @@
+.board {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+  gap: clamp(28px, 4.5vw, 64px);
+  align-items: center;
+  margin-top: 28px;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 7px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid rgba(19, 34, 46, 0.16);
+  border-radius: 3px;
+  background: transparent;
+  color: #46535e;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.tab small {
+  font-size: 0.84rem;
+  opacity: 0.72;
+  font-variant-numeric: tabular-nums;
+}
+
+.tab:hover {
+  border-color: #b8925a;
+  color: #13222e;
+}
+
+.tab[aria-pressed='true'] {
+  background: #13222e;
+  border-color: #13222e;
+  color: #f6f3ec;
+}
+
+.tab[aria-pressed='true'] small {
+  opacity: 0.85;
+}
+
+.areaBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.areaValue {
+  font-family: var(--fd);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 4.6vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: #13222e;
+  font-variant-numeric: tabular-nums;
+}
+
+.areaSub {
+  font-size: 0.9rem;
+  color: #505d68;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 3px;
+  background: #faf8f4;
+  color: #2c3842;
+  font-size: 0.84rem;
+}
+
+.chips svg {
+  color: #9b7844;
+  flex-shrink: 0;
+}
+
+.description {
+  margin: 0;
+  color: #3a4650;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  max-width: 46ch;
+}
+
+.meta {
+  margin: 0;
+  border-top: 1px solid rgba(19, 34, 46, 0.12);
+}
+
+.meta > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(19, 34, 46, 0.12);
+  font-size: 0.93rem;
+}
+
+.meta dt {
+  color: #505d68;
+}
+
+.meta dd {
+  margin: 0;
+  text-align: right;
+  color: #13222e;
+  font-weight: 500;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding-top: 4px;
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 3px;
+  background: #13222e;
+  color: #f6f3ec;
+  font-size: 0.94rem;
+  font-weight: 500;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.primaryBtn:hover {
+  background: #213749;
+  color: #f6f3ec;
+}
+
+.secondaryLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #13222e;
+  font-size: 0.93rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.secondaryLink:hover {
+  color: #9b7844;
+}
+
+.blueprintCol {
+  min-width: 0;
+}
+
+.sheetList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sheet {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1680 / 1192;
+  background: #faf8f4;
+  border-radius: 4px;
+  padding: 4%;
+  cursor: zoom-in;
+  overflow: hidden;
+  box-shadow: 0 18px 42px -30px rgba(19, 34, 46, 0.28);
+}
+
+.sheet img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: sepia(0.08) saturate(0.88);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .primaryBtn:active {
+    transform: scale(0.98);
+  }
+  .areaValue,
+  .sheet img {
+    animation: blueprint-in 360ms cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+}
+
+@keyframes blueprint-in {
+  from {
+    opacity: 0.45;
+    transform: translateY(5px);
+  }
+}
+
+@media (max-width: 960px) {
+  .board {
+    grid-template-columns: 1fr;
+  }
+}

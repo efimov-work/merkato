@@ -1,44 +1,61 @@
+import { ArrowUpRight, MapPin } from 'lucide-react';
 import Link from 'next/link';
 import { asset } from '@/lib/asset';
-import { COMPLEX } from '@/lib/content';
-import { HERO_ALT, HERO_SIDE_ALT } from '@/lib/seo';
-import { delay } from '@/lib/styles';
+import { COMPLEX, HERO_FACTS } from '@/lib/content';
+import { requestHref } from '@/lib/interest';
+import styles from './Hero.module.css';
 
 export default function Hero() {
   return (
-    <section id="top" className="hero-screen">
-      <div className="in-hero">
+    <section id="top" className={styles.hero} aria-labelledby="hero-heading">
+      <div className={styles.media} aria-hidden="true">
         <img
-          data-px="0.16"
-          src={asset('/assets/infra-lounge.webp')}
-          alt={HERO_ALT}
-          width={1000}
+          className={styles.photo}
+          src={asset('/assets/gallery-1.webp')}
+          alt="Корпуса ЖК Mercato в окружении зелени и бассейн на территории"
+          width={1500}
           height={1000}
           fetchPriority="high"
           decoding="async"
-          style={{ position: 'absolute', inset: '-6% 0 0', width: '100%', height: '112%', objectFit: 'cover', objectPosition: '50% 62%' }}
         />
-        <div className="hero-side">
-          <img
-            src={asset('/assets/hero-1200.webp')}
-            srcSet={`${asset('/assets/hero-1200.webp')} 1200w, ${asset('/assets/hero.webp')} 2400w`}
-            sizes="45vw"
-            alt={HERO_SIDE_ALT}
-            width={2400}
-            height={1120}
-            decoding="async"
-          />
-        </div>
+        <div className={styles.scrim} />
       </div>
-      <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg,rgba(14,26,36,.54),transparent 36%,rgba(14,26,36,.94)),linear-gradient(90deg,rgba(14,26,36,.37),transparent 75%)' }} />
-      <div className="hero-screen__content">
-        <p className="in-fade" style={delay(120)}>{COMPLEX.locality} · {COMPLEX.district} · Дом сдан</p>
-        <h1 className="in-up" style={delay(240)}>ЖК Mercato в Сочи</h1>
-        <p className="in-fade" style={delay(400)}>Квартиры у парка «Дендрарий». {COMPLEX.street}.</p>
-        <div className="hero-screen__links in-up" style={delay(520)}>
-          <Link className="btn btn--light" href="/apartments">Смотреть планировки</Link>
-          <Link className="btn btn--outline" href="/contacts#request">Запросить подбор</Link>
+
+      <div className={styles.inner}>
+        <div className={styles.copy}>
+          <div className={styles.meta}>
+            <Link href="/location" className={styles.addrLink}>
+              <MapPin size={15} strokeWidth={1.8} aria-hidden="true" />
+              <span>{COMPLEX.locality}, {COMPLEX.district}, {COMPLEX.street}</span>
+            </Link>
+          </div>
+
+          <h1 id="hero-heading" className={styles.title}>
+            ЖК Mercato у парка «Дендрарий»
+          </h1>
+
+          <p className={styles.lead}>
+            Готовый дом премиум-класса в Сочи: статус жилых квартир, три 18-этажных корпуса, подогреваемый infinity-бассейн и подземный паркинг.
+          </p>
+
+          <div className={styles.actions}>
+            <a className={styles.primary} href="#plans">
+              Смотреть планировки
+            </a>
+            <Link className={styles.secondary} href={requestHref('Подборка актуальных квартир в ЖК Mercato')}>
+              Узнать цены <ArrowUpRight size={17} strokeWidth={1.8} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
+
+        <dl className={styles.facts}>
+          {HERO_FACTS.map((item) => (
+            <div key={item.text} className={styles.fact}>
+              <dd>{item.value}</dd>
+              <dt>{item.text}</dt>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

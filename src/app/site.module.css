@@ -1,0 +1,454 @@
+.shell {
+  max-width: 1320px;
+  margin-inline: auto;
+  padding: 0 clamp(16px, 3.5vw, 44px) clamp(56px, 7vw, 96px);
+}
+
+.shell h1,
+.shell h2,
+.shell h3 {
+  margin: 0;
+  font-weight: 400;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  color: #13222e;
+}
+
+.shell h1,
+.shell h2 {
+  font-family: var(--fd);
+  text-wrap: balance;
+}
+
+.shell h1 {
+  font-size: clamp(2.1rem, 4vw, 3.4rem);
+}
+
+.shell h2 {
+  font-size: clamp(1.65rem, 2.8vw, 2.45rem);
+}
+
+.shell h3 {
+  font-family: var(--fd);
+  font-size: 1.35rem;
+}
+
+.shell p {
+  max-width: 62ch;
+  margin: 10px 0 0;
+  color: #505d68;
+  line-height: 1.65;
+}
+
+/* Editorial Sections — airy, frameless, hairline separated */
+.editorial {
+  margin-top: clamp(56px, 7.5vw, 96px);
+  padding-top: clamp(28px, 4vw, 44px);
+  border-top: 1px solid rgba(19, 34, 46, 0.12);
+}
+
+.sectionHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: #13222e;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.textLink:hover {
+  color: #9b7844;
+}
+
+.button,
+.secondary {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 0 22px;
+  min-height: 46px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  font-size: 0.94rem;
+  font-weight: 500;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.button {
+  background: #13222e;
+  color: #f6f3ec;
+}
+
+.button:hover {
+  background: #213749;
+  color: #f6f3ec;
+}
+
+.secondary {
+  border-color: rgba(19, 34, 46, 0.22);
+  background: transparent;
+  color: #13222e;
+}
+
+.secondary:hover {
+  border-color: #b8925a;
+  color: #9b7844;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* 2. Interactive Frameless Life Grid */
+.lifeGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+}
+
+.lifeGrid > li:first-child {
+  grid-column: 1 / -1;
+}
+
+.lifeCard {
+  display: block;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #faf8f4;
+  cursor: zoom-in;
+}
+
+.lifeCard img {
+  display: block;
+  width: 100%;
+  height: clamp(240px, 28vw, 390px);
+  object-fit: cover;
+  transition: transform 320ms ease;
+}
+
+.lifeGrid > li:first-child .lifeCard img {
+  height: clamp(260px, 42vw, 560px);
+}
+
+.lifeCard:hover img {
+  transform: scale(1.025);
+}
+
+/* 4. Location + Investment Split */
+.splitFeature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: stretch;
+}
+
+.aerialFigure img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.locationCopy {
+  margin-top: 22px;
+}
+
+.distanceList {
+  margin: 20px 0 8px;
+  border-top: 1px solid rgba(19, 34, 46, 0.12);
+}
+
+.distanceList > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 0;
+  border-bottom: 1px solid rgba(19, 34, 46, 0.12);
+  font-size: 0.95rem;
+}
+
+.distanceList dt {
+  color: #505d68;
+}
+
+.distanceList dd {
+  margin: 0;
+  font-family: var(--fd);
+  font-size: 1.1rem;
+  color: #13222e;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.inlineActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 8px;
+}
+
+.investPanel {
+  padding: clamp(24px, 3.5vw, 40px);
+  background: #faf8f4;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.investActions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* 5. Serene Light Consultation */
+.consultSection {
+  margin-top: clamp(56px, 7.5vw, 96px);
+  padding: clamp(28px, 4.5vw, 52px);
+  background: #faf8f4;
+  border-radius: 4px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(28px, 5vw, 68px);
+  align-items: start;
+}
+
+.contactRows {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(19, 34, 46, 0.12);
+}
+
+.contactRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #13222e;
+  font-size: 0.96rem;
+}
+
+.contactRow svg {
+  color: #9b7844;
+  flex-shrink: 0;
+}
+
+.contactRow strong {
+  font-weight: 500;
+  font-size: 1.12rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.consultForm {
+  min-width: 0;
+}
+
+/* Contacts & Section Pages */
+.section {
+  margin-top: clamp(36px, 5vw, 60px);
+  padding-top: 28px;
+  border-top: 1px solid rgba(19, 34, 46, 0.12);
+}
+
+.specsCard {
+  background: #faf8f4;
+  border-radius: 4px;
+  padding: clamp(20px, 3vw, 32px);
+}
+
+.contactsGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: start;
+  margin-top: 24px;
+  padding: clamp(24px, 4vw, 44px);
+  background: #faf8f4;
+  border-radius: 4px;
+}
+
+.contactCard {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contactItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #13222e;
+  font-size: 0.96rem;
+}
+
+.contactItem svg {
+  color: #9b7844;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.contactFormCard h2 {
+  font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+  margin-bottom: 18px;
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 24px;
+  font-size: 0.875rem;
+  color: #505d68;
+}
+
+.breadcrumbs a:hover {
+  color: #13222e;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.intro {
+  padding: 16px 0 8px;
+}
+
+.intro h1 {
+  max-width: 26ch;
+}
+
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+}
+
+.galleryCard {
+  display: block;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #faf8f4;
+}
+
+.galleryCard img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  transition: transform 280ms ease;
+}
+
+.galleryCard:hover img {
+  transform: scale(1.03);
+}
+
+.relatedBand {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(19, 34, 46, 0.12);
+}
+
+.relatedBand h2 {
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+}
+
+.relatedList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.relatedList a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.94rem;
+  color: #13222e;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.relatedList a:hover {
+  color: #9b7844;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button:active,
+  .secondary:active {
+    transform: scale(0.98);
+  }
+  .textLink svg,
+  .button svg {
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .textLink:hover svg {
+    transform: translate(3px, -3px);
+  }
+  .lifeCard,
+  .galleryCard {
+    transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 260ms ease;
+  }
+  .lifeCard:hover,
+  .galleryCard:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 38px -24px rgba(19, 34, 46, 0.32);
+  }
+}
+
+@keyframes riviera-arrive {
+  from {
+    opacity: 0.5;
+    translate: 0 16px;
+  }
+}
+
+@media (max-width: 960px) {
+  .splitFeature,
+  .consultSection,
+  .contactsGrid {
+    grid-template-columns: 1fr;
+  }
+  .galleryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .lifeGrid,
+  .galleryGrid {
+    grid-template-columns: 1fr;
+  }
+  .lifeCard img,
+  .lifeGrid > li:first-child .lifeCard img {
+    height: 215px;
+  }
+}

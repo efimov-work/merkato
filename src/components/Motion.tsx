@@ -3,106 +3,116 @@
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 
-const EASE = 'cubic-bezier(.16,1,.3,1)';
+const EASE = 'cubic-bezier(.16, 1, .3, 1)';
 
-const KINDS: Record<string, [Keyframe[], number]> = {
-  up: [[{ opacity: 0, transform: 'translateY(48px)' }, { opacity: 1, transform: 'none' }], 1200],
-  fade: [[{ opacity: 0 }, { opacity: 1 }], 1400],
-  line: [[{ transform: 'translateY(110%) rotate(2deg)' }, { transform: 'none' }], 1400],
-  clip: [[{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], 1600],
-  zoom: [[{ transform: 'scale(1.3)' }, { transform: 'scale(1)' }], 2200]
-};
-
-const BY_PARENT = new Set(['line', 'clip', 'zoom']);
-
-function count(el: HTMLElement) {
-  const end = Number(el.dataset.count);
-  const t0 = performance.now();
-  const step = (t: number) => {
-    const p = Math.min(1, (t - t0) / 1800);
-    el.textContent = String(Math.round(end * (1 - Math.pow(1 - p, 4))));
-    if (p < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-}
+const REVEAL_SELECTORS = [
+  'main > div > section',
+  'main > section:not(#top)',
+  'main section > div > h2',
+  'main figure',
+  'main ul > li',
+  'main form',
+  '.infra-card',
+  '.complex-card',
+  '.amenities-strip'
+].join(', ');
 
 export default function Motion() {
   const pathname = usePathname();
+
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const progress = document.getElementById('scroll-progress');
+    let raf = 0;
+
+    const updateProgress = () => {
+      raf = 0;
+      if (!progress) return;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      progress.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    };
+
+    const scheduleProgress = () => {
+      if (!raf) raf = requestAnimationFrame(updateProgress);
+    };
+
+    window.addEventListener('scroll', scheduleProgress, { passive: true });
+    window.addEventListener('resize', scheduleProgress, { passive: true });
+    updateProgress();
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return () => {
+        cancelAnimationFrame(raf);
+        window.removeEventListener('scroll', scheduleProgress);
+        window.removeEventListener('resize', scheduleProgress);
+      };
+    }
 
     const vh = window.innerHeight;
-    const below = (el: Element) => el.getBoundingClientRect().top >= vh;
+    const animations: Animation[] = [];
+    const seen = new Set<Element>();
+    const waiting = new Map<Element, () => void>();
 
-    const waiting = new Map<Element, (() => void)[]>();
     const io = new IntersectionObserver(
       (entries) => {
-        entries.forEach((e) => {
-          if (!e.isIntersecting) return;
-          io.unobserve(e.target);
-          waiting.get(e.target)?.forEach((fn) => fn());
-          waiting.delete(e.target);
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          io.unobserve(entry.target);
+          const trigger = waiting.get(entry.target);
+          if (trigger) {
+            trigger();
+            waiting.delete(entry.target);
+          }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -4% 0px' }
     );
-    const wait = (target: Element, fn: () => void) => {
-      const list = waiting.get(target);
-      if (list) list.push(fn);
-      else {
-        waiting.set(target, [fn]);
-        io.observe(target);
-      }
-    };
 
-    document.querySelectorAll<HTMLElement>('[data-r]').forEach((el) => {
-      const kind = KINDS[el.dataset.r || ''];
-      if (!kind) return;
-      const target = BY_PARENT.has(el.dataset.r!) ? el.parentElement! : el;
-      if (!below(target)) return;
-      const anim = el.animate(kind[0], { duration: kind[1], delay: Number(el.dataset.d) || 0, easing: EASE, fill: 'backwards' });
-      anim.pause();
-      wait(target, () => anim.play());
-    });
+    const candidates = Array.from(document.querySelectorAll<HTMLElement>(REVEAL_SELECTORS));
 
-    document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
-      if (below(el)) wait(el, () => count(el));
-    });
+    candidates.forEach((el) => {
+      if (seen.has(el) || el.closest('header') || el.closest('dialog')) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.height === 0 || rect.top < vh * 0.94) return;
+      seen.add(el);
 
-    const parallax = Array.from(document.querySelectorAll<HTMLElement>('[data-px]'));
+      const parent = el.parentElement;
+      const siblings = parent ? Array.from(parent.children).filter((child) => child.tagName === el.tagName) : [];
+      const siblingIndex = siblings.length > 1 ? siblings.indexOf(el) : 0;
+      const delay = Math.min(Math.max(siblingIndex, 0), 4) * 75;
 
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const h = window.innerHeight;
-      parallax.forEach((el) => {
-        const r = el.parentElement!.getBoundingClientRect();
-        if (r.bottom < -100 || r.top > h + 100) return;
-        const off = (r.top + r.height / 2 - h / 2) * -Number(el.dataset.px);
-        el.style.transform = `translate3d(0,${off.toFixed(1)}px,0)`;
+      const isMedia = el.tagName === 'FIGURE' || el.matches('.infra-card');
+      const frames: Keyframe[] = isMedia
+        ? [
+            { opacity: 0, transform: 'translateY(24px) scale(0.982)' },
+            { opacity: 1, transform: 'none' }
+          ]
+        : [
+            { opacity: 0, transform: 'translateY(22px)' },
+            { opacity: 1, transform: 'none' }
+          ];
+
+      const anim = el.animate(frames, {
+        duration: isMedia ? 820 : 720,
+        delay,
+        easing: EASE,
+        fill: 'backwards'
       });
-    };
-    const schedule = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule, { passive: true });
-    update();
-
-    const flush = () => {
-      waiting.forEach((list) => list.forEach((fn) => fn()));
-      waiting.clear();
-    };
+      anim.pause();
+      animations.push(anim);
+      waiting.set(el, () => anim.play());
+      io.observe(el);
+    });
 
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
+      window.removeEventListener('scroll', scheduleProgress);
+      window.removeEventListener('resize', scheduleProgress);
       io.disconnect();
-      flush();
+      waiting.clear();
+      animations.forEach((anim) => anim.cancel());
     };
   }, [pathname]);
 
-  return null;
+  return <div id="scroll-progress" className="progress" aria-hidden="true" />;
 }
